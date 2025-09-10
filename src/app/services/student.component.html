@@ -1,0 +1,61 @@
+
+<h2>Students</h2>
+<form (ngSubmit)="addStudent()" class="student-form">
+  <div class="form-row">
+    <input [(ngModel)]="newStudent.name" name="name" placeholder="Name" required />
+    <input [(ngModel)]="newStudent.city" name="city" placeholder="City" />
+    <input [(ngModel)]="newStudent.address" name="address" placeholder="Address" />
+    <input [(ngModel)]="newStudent.birth_date" name="birth_date" type="date" (ngModelChange)="formatDate($event)" />
+    <label class="checkbox-label">
+      <input [(ngModel)]="newStudent.is_active" name="is_active" type="checkbox" />
+      Active
+    </label>
+    <button type="submit" class="btn btn-add">+ Add Student</button>
+  </div>
+</form>
+
+
+<table class="student-table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>City</th>
+      <th>Address</th>
+      <th>Active</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let s of students">
+   
+      <ng-container *ngIf="editingStudentId === s.id; else viewMode">
+        <td><input [(ngModel)]="editStudentData.name" /></td>
+        <td><input [(ngModel)]="editStudentData.city" /></td>
+        <td><input [(ngModel)]="editStudentData.address" /></td>
+        <td><input type="checkbox" [(ngModel)]="editStudentData.is_active" /></td>
+        <td>
+          <button type="button" class="btn btn-save" (click)="saveEdit()">💾 Save</button>
+          <button type="button" class="btn btn-cancel" (click)="cancelEdit()">✖ Cancel</button>
+        </td>
+      </ng-container>
+
+      
+      <ng-template #viewMode>
+        <td>{{ s.name }}</td>
+        <td>{{ s.city }}</td>
+        <td>{{ s.address }}</td>
+        <td>
+          <span [class.active]="s.is_active" [class.inactive]="!s.is_active">
+            {{ s.is_active ? 'Yes' : 'No' }}
+          </span>
+        </td>
+        <td>
+          <button type="button" class="btn btn-delete" (click)="deleteStudent(s.id)">🗑 Delete</button>
+          <button type="button" class="btn btn-edit" (click)="startEdit(s)">✏ Edit</button>
+        </td>
+      </ng-template>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
