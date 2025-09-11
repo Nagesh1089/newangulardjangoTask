@@ -7,10 +7,7 @@ import { StudentComponent } from './services/student.component';
   selector: 'app-root',
   standalone: true,
   imports: [HttpClientModule, StudentComponent],
-  template: `
-    <h1 class="text-center">Welcome to Angular new!</h1>
-    <app-student></app-student>
-  `,
+  template: ` <app-student></app-student> `,
 })
 export class App {
   protected readonly title = signal('my-first-angular-app');
